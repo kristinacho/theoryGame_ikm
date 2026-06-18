@@ -7,6 +7,9 @@ from models.schemas import Task, Developer
 from core.ahp_scorer import calculate_priorities
 from core.lp_solver import distribute_tasks
 
+st.set_page_config(page_title="TaskPrioritizer", layout="wide")
+
+
 # Загрузка конфигурации
 @st.cache_data
 def load_config():
@@ -16,7 +19,6 @@ def load_config():
 config = load_config()
 ahp_weights = config['ahp']['weights']
 
-st.set_page_config(page_title="TaskPrioritizer", layout="wide")
 st.title(" TaskPrioritizer: Балансировка нагрузки")
 
 # Инициализация тестовых данных в session_state, если их там еще нет
